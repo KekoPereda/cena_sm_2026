@@ -496,6 +496,8 @@ window.SM = window.SM || {};
       tweenKey('hz', 1, 2.0, 0.8);
     },
     pulse(v) { pulse = Math.max(pulse, v || 0.8); },
+    /* distancia recorrida por las líneas del suelo (1 = una línea) */
+    travel() { return clock * 0.55 * opts.gridSpeed; },
     render(dt) {
       clock += dt;
       updateAnims();

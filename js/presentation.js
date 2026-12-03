@@ -75,7 +75,9 @@ window.SM = window.SM || {};
         ${anim(`<div class="arcade__aura"></div>
           <div class="decor__bob arcade__box">
             <canvas class="shine" data-img="arcade"></canvas>
+            <span class="crt__glow"></span>
             <canvas class="crt" width="448" height="352"></canvas>
+            <img class="arcade__joy" src="assets/images/arcade-joysticks.png" alt="" draggable="false">
             <span class="arcade__marquee"></span>
             <span class="abtn abtn--1"></span><span class="abtn abtn--2"></span>
             <span class="abtn abtn--3"></span><span class="abtn abtn--4"></span>
@@ -83,7 +85,62 @@ window.SM = window.SM || {};
           </div>`, 'a-left', 0.35)}
       </div>`;
     }
+    if (kind === 'mic') {
+      return `<div class="decor decor--mic">
+        ${anim(`<div class="mic__aura"></div>
+          <svg class="mic__waves" viewBox="0 0 400 400" aria-hidden="true">
+            <path class="wave wave--1" d="M262 70 A150 150 0 0 1 330 200" />
+            <path class="wave wave--2" d="M290 30 A200 200 0 0 1 380 210" />
+            <path class="wave wave--3" d="M138 70 A150 150 0 0 0 70 200" />
+            <path class="wave wave--4" d="M110 30 A200 200 0 0 0 20 210" />
+          </svg>
+          <div class="decor__bob mic__bob">${micSVG()}</div>`, 'a-left', 0.35)}
+        ${anim('<svg viewBox="0 0 60 80" aria-hidden="true"><path d="M22 62a12 10 0 1 1-2-8V8l32-6v46a12 10 0 1 1-2-8V16L22 21z" fill="var(--c2)"/></svg>', 'a-pop', 1.2, 'note note--a')}
+        ${anim('<svg viewBox="0 0 40 70" aria-hidden="true"><path d="M20 54a12 10 0 1 1-2-8V2h4c2 10 14 12 14 24-4-6-8-8-14-8z" fill="var(--c1)"/></svg>', 'a-pop', 1.5, 'note note--b')}
+        ${anim('<svg viewBox="0 0 40 70" aria-hidden="true"><path d="M20 54a12 10 0 1 1-2-8V2h4c2 10 14 12 14 24-4-6-8-8-14-8z" fill="var(--c3)"/></svg>', 'a-pop', 1.8, 'note note--c')}
+      </div>`;
+    }
     return '';
+  }
+
+  /* micrófono vocal de los 80: cabeza esférica de rejilla, mango negro, cable en espiral */
+  function micSVG() {
+    let grid = '';
+    for (let i = -5; i <= 5; i++) {
+      grid += `<line x1="${200 + i * 18 - 90}" y1="10" x2="${200 + i * 18 + 90}" y2="210"/>`;
+      grid += `<line x1="${200 + i * 18 + 90}" y1="10" x2="${200 + i * 18 - 90}" y2="210"/>`;
+    }
+    let coil = '';
+    for (let i = 0; i < 9; i++) coil += `<ellipse cx="${206 + Math.sin(i * 0.5) * 10}" cy="${560 + i * 26}" rx="26" ry="9"/>`;
+    return `<svg class="mic__svg" viewBox="0 0 400 820" aria-hidden="true">
+      <defs>
+        <radialGradient id="mic-ball" cx=".36" cy=".3" r=".8">
+          <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#d9e2f2"/>
+          <stop offset=".62" stop-color="#7d88a8"/><stop offset="1" stop-color="#2a2f4a"/>
+        </radialGradient>
+        <linearGradient id="mic-chrome" x1="0" x2="1">
+          <stop offset="0" stop-color="#5b6382"/><stop offset=".3" stop-color="#ffffff"/>
+          <stop offset=".55" stop-color="#aab4cc"/><stop offset="1" stop-color="#3a405c"/>
+        </linearGradient>
+        <linearGradient id="mic-body" x1="0" x2="1">
+          <stop offset="0" stop-color="#0b0d1c"/><stop offset=".35" stop-color="#3a3f5e"/>
+          <stop offset=".5" stop-color="#1c2036"/><stop offset="1" stop-color="#05060e"/>
+        </linearGradient>
+        <clipPath id="mic-clip"><circle cx="200" cy="118" r="104"/></clipPath>
+      </defs>
+      <g class="mic__coil" fill="none" stroke="#1a1d33" stroke-width="7">${coil}</g>
+      <g class="mic__coil-hi" fill="none" stroke="var(--c2)" stroke-width="2" opacity=".55">${coil}</g>
+      <path d="M156 246 L176 520 Q200 548 224 520 L244 246 Z" fill="url(#mic-body)"/>
+      <path d="M186 262 L196 512" stroke="rgba(255,255,255,.28)" stroke-width="5" stroke-linecap="round"/>
+      <rect x="182" y="330" width="36" height="58" rx="8" fill="#10122a" stroke="var(--c1)" stroke-width="2.5"/>
+      <rect x="190" y="342" width="20" height="18" rx="4" fill="var(--c1)" class="mic__led"/>
+      <path d="M140 206 Q200 228 260 206 L250 256 Q200 274 150 256 Z" fill="url(#mic-chrome)"/>
+      <circle cx="200" cy="118" r="104" fill="url(#mic-ball)"/>
+      <g clip-path="url(#mic-clip)" stroke="#2a2f4a" stroke-width="2.2" opacity=".55">${grid}</g>
+      <path d="M100 118 Q200 150 300 118" fill="none" stroke="url(#mic-chrome)" stroke-width="8"/>
+      <circle cx="200" cy="118" r="104" fill="none" stroke="url(#mic-chrome)" stroke-width="6"/>
+      <ellipse cx="160" cy="70" rx="34" ry="20" fill="#fff" opacity=".55" transform="rotate(-30 160 70)"/>
+    </svg>`;
   }
 
   function awardeeHTML(a, k, s) {
@@ -113,7 +170,7 @@ window.SM = window.SM || {};
         ${anim(chrome(s.title[0], 'chrome--cover', 1560), 'a-cinema a-ignite', 0.85)}
         ${anim(chrome(s.title[1], 'chrome--cover', 1560), 'a-cinema a-ignite', 1.25)}
       </div>
-      <div class="cover-sub">${anim(`<div class="script script--cover">${esc(s.subtitle)}</div>`, 'a-write', 2.15)}</div>`;
+      ${s.subtitle ? `<div class="cover-sub">${anim(`<div class="script script--cover">${esc(s.subtitle)}</div>`, 'a-write', 2.15)}</div>` : ''}`;
   }
 
   function titleHTML(s) {
@@ -122,10 +179,10 @@ window.SM = window.SM || {};
     return `
       <div class="top-logo">${anim(logoImg(), 'a-logo', 0.1)}</div>
       ${decorHTML(s.decor)}
-      <div class="titleblock titleblock--${layout}">
+      ${s.title ? `<div class="titleblock titleblock--${layout}">
         <div class="titleblock__kicker">${anim(`<div class="script script--kicker">${esc(s.kicker || '')}</div>`, 'a-write', 0.45)}</div>
-        <div class="titleblock__main">${anim(chrome(s.title, 'chrome--title', maxw), 'a-cinema a-ignite', 0.8)}</div>
-      </div>`;
+        <div class="titleblock__main">${[].concat(s.title).map((t, n) => anim(chrome(t, 'chrome--title', maxw), 'a-cinema a-ignite', 0.8 + n * 0.35)).join('')}</div>
+      </div>` : ''}`;
   }
 
   function awardsHTML(s) {
@@ -153,6 +210,16 @@ window.SM = window.SM || {};
     return html;
   }
 
+  /* participantes que avanzan desde el fondo al ritmo del suelo */
+  function namesHTML(s) {
+    return `<div class="corner-logo">${anim(logoImg(), 'a-fade', 0.2)}</div>
+      <canvas class="names-cv" width="1920" height="1080"></canvas>
+      <header class="head">
+        ${anim(chrome(s.title, 'chrome--head', 1100), 'a-down a-ignite', 0.15)}
+        <div class="head__sub">${anim(`<div class="script script--head">${esc(s.subtitle || '')}</div>`, 'a-write', 0.65)}</div>
+      </header>`;
+  }
+
   function buildSlide(s, i) {
     const t = D.themes[s.theme] || D.themes.sunset;
     const sec = document.createElement('section');
@@ -160,7 +227,19 @@ window.SM = window.SM || {};
     sec.dataset.id = s.id;
     sec.dataset.index = i;
     sec.style.cssText = `--c1:${t.c1};--c2:${t.c2};--c3:${t.c3};--edge:${t.edge};`;
-    sec.innerHTML = s.type === 'cover' ? coverHTML(s) : s.type === 'title' ? titleHTML(s) : awardsHTML(s);
+    sec.innerHTML = s.type === 'cover' ? coverHTML(s) : s.type === 'title' ? titleHTML(s) : s.type === 'names' ? namesHTML(s) : awardsHTML(s);
+    // link: al hacer clic en el objeto decorativo se abre en una pestaña nueva
+    if (s.link) {
+      const target = sec.querySelector('.decor .decor__bob');
+      if (target) {
+        target.classList.add('is-link');
+        target.title = s.link;
+        target.addEventListener('click', e => {
+          e.stopPropagation();
+          window.open(s.link, '_blank', 'noopener');
+        });
+      }
+    }
     return sec;
   }
 
@@ -267,7 +346,7 @@ window.SM = window.SM || {};
       c.font = '62px Audiowide, sans-serif';
       c.shadowColor = '#00f0ff'; c.shadowBlur = 18;
       c.fillStyle = '#e8fdff';
-      c.fillText('SM_DOS', w / 2, 92);
+      c.fillText('SM-DOS', w / 2, 92);
       c.font = '22px Audiowide, sans-serif';
       c.shadowColor = '#ff5ca8';
       c.fillStyle = '#ffd1ea';
@@ -286,6 +365,84 @@ window.SM = window.SM || {};
     };
   }
 
+  function namesTicker(cv, s, theme) {
+    const c = cv.getContext('2d');
+    const list = s.names || [];
+    const N = list.length;
+    const GAP = s.gap || 2;             // líneas del suelo entre un nombre y el siguiente
+    // misma proyección que las líneas del suelo (background.js): y = HZ + 349.6 / z
+    const HZ = SM.Background.HZ, K = (1080 - HZ) * 0.92;
+    const Y_END = 848;                  // línea base a la altura del nombre del premiado
+    const Z_END = K / (Y_END - HZ);
+    const SIZE_END = 80;                // tamaño final (≈ nombre del premiado)
+    const ZFAR = 10;                    // nacen en el horizonte
+    const CYCLE = GAP * N;
+    let d0 = null;
+    // cada nombre se dibuja una vez en varios tamaños (mipmaps) para escalarlo suave
+    const cache = {};
+    const LEVELS = [24, 48, 96, 160];
+    function sprites(name) {
+      if (cache[name]) return cache[name];
+      return (cache[name] = LEVELS.map(size => {
+        const pad = Math.ceil(size * 0.45);
+        const m = document.createElement('canvas').getContext('2d');
+        const font = `${size}px Righteous, 'Trebuchet MS', sans-serif`;
+        m.font = font;
+        const w = Math.ceil(m.measureText(name).width);
+        const cv = document.createElement('canvas');
+        cv.width = w + pad * 2;
+        cv.height = Math.ceil(size * 1.3) + pad * 2;
+        const g = cv.getContext('2d');
+        const by = pad + Math.ceil(size * 1.0);   // línea base dentro de la imagen
+        g.font = font; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+        const sc = size / SIZE_END;
+        g.shadowColor = 'rgba(11,15,43,.95)'; g.shadowBlur = 16 * sc; g.shadowOffsetY = 3 * sc;
+        g.fillStyle = '#F4F7FF';
+        g.fillText(name, cv.width / 2, by);
+        g.shadowOffsetY = 0;
+        g.shadowColor = theme.c1; g.shadowBlur = 22 * sc;
+        g.fillText(name, cv.width / 2, by);
+        return { size, cv, cx: cv.width / 2, by };
+      }));
+    }
+    const fn = () => {
+      const d = SM.Background.travel();
+      if (d0 == null) d0 = Math.ceil(d);   // entero: cada nombre viaja sobre una línea
+      const u = d - d0;
+      c.clearRect(0, 0, 1920, 1080);
+      if (!N) return;
+      const items = [];
+      for (let k = 0; k < N; k++) {
+        let z = ZFAR + GAP * k - u;
+        if (z < Z_END) z += CYCLE * Math.ceil((Z_END - z) / CYCLE);
+        if (z > ZFAR || z < Z_END) continue;
+        items.push({ z, name: list[k] });
+      }
+      items.sort((a, b) => b.z - a.z);     // los lejanos primero
+      c.imageSmoothingEnabled = true;
+      c.imageSmoothingQuality = 'high';
+      items.forEach(({ z, name }) => {
+        const sc = Z_END / z;               // 1 al llegar
+        const fadeIn = Math.min(1, (ZFAR - z) / 2.2);
+        const fadeOut = Math.min(1, (z - Z_END) / 0.5);
+        const a = Math.max(0, Math.min(fadeIn, fadeOut));
+        if (a <= 0) return;
+        const size = SIZE_END * sc;
+        const y = HZ + K / z;
+        // imagen ya dibujada del nombre, escalada con precisión de subpíxel
+        // (sin saltos de tamaño de fuente ni ajuste a píxeles enteros)
+        const lv = sprites(name);
+        const sp = lv.find(l => l.size >= size) || lv[lv.length - 1];
+        const k = size / sp.size;
+        c.globalAlpha = a;
+        c.drawImage(sp.cv, 960 - sp.cx * k, y - sp.by * k, sp.cv.width * k, sp.cv.height * k);
+      });
+      c.globalAlpha = 1;
+    };
+    fn.reset = () => { d0 = null; };
+    return fn;
+  }
+
   function setupDecor(i) {
     const list = [];
     els[i].querySelectorAll('canvas.shine').forEach(cv => {
@@ -295,6 +452,8 @@ window.SM = window.SM || {};
       if (t) list.push(t);
     });
     els[i].querySelectorAll('canvas.crt').forEach(cv => list.push(crtTicker(cv)));
+    els[i].querySelectorAll('canvas.names-cv').forEach(cv =>
+      list.push(namesTicker(cv, slides[i], D.themes[slides[i].theme] || D.themes.sunset)));
     tickers[i] = list;
   }
 
@@ -432,6 +591,7 @@ window.SM = window.SM || {};
     if (auto) revealed[s.id] = 0;
 
     applyRevealState(i);
+    (tickers[i] || []).forEach(f => f.reset && f.reset());
     inn.style.setProperty('--dir', dir);
     inn.style.setProperty('--intro', opts.intro ? '2.3s' : '0s');
     inn.classList.remove('is-active');
@@ -585,7 +745,8 @@ window.SM = window.SM || {};
     slides() { return slides; },
     label(s) {
       if (s.type === 'cover') return 'Portada';
-      if (s.type === 'title') return `${s.kicker || ''} ${s.title}`.trim();
+      if (s.type === 'title') return `${s.kicker || ''} ${[].concat(s.title || '').join(' ')}`.trim() || '(sin texto)';
+      if (s.type === 'names') return `${s.title} · ${s.subtitle || 'Participantes'}`;
       return `${s.title}${s.years ? ' · ' + s.years + ' años' : s.subtitle ? ' · ' + s.subtitle : ''}`;
     },
     onChange(fn) { listeners.push(fn); },

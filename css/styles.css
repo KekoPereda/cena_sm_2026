@@ -438,3 +438,47 @@ kbd {
 /* cierre: misma portada, subtítulo más largo */
 .slide[data-id="cierre"] .cover-sub { padding-right: 0; padding-left: 120px; }
 .slide[data-id="cierre"] .script--cover { font-size: 150px; }
+
+/* ---------- Participantes (nombres en perspectiva) ---------- */
+.names-cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+/* ---------- Micrófono 80s (Si se la sabe cante) ---------- */
+.decor--mic { left: 170px; top: 250px; width: 440px; height: 830px; }
+.decor--mic > .anim:first-child { position: absolute; inset: 0; }
+.mic__bob { position: absolute; left: 40px; top: 20px; width: 360px; }
+.mic__svg { display: block; width: 100%; height: auto; transform: rotate(-14deg); transform-origin: 50% 30%;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--c2) 55%, transparent)) drop-shadow(0 0 40px color-mix(in srgb, var(--c1) 35%, transparent)); }
+.mic__aura { position: absolute; left: -60px; right: -60px; top: -40px; height: 420px;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .25), color-mix(in srgb, var(--c1) 30%, transparent) 35%, transparent 68%);
+  filter: blur(8px); }
+.mic__waves { position: absolute; left: 20px; top: -30px; width: 400px; overflow: visible; }
+.mic__waves .wave { fill: none; stroke: var(--c2); stroke-width: 6; stroke-linecap: round; opacity: 0;
+  filter: drop-shadow(0 0 8px var(--c2)); }
+.mic__waves .wave--2, .mic__waves .wave--4 { stroke: var(--c1); filter: drop-shadow(0 0 8px var(--c1)); }
+.is-current .mic__waves .wave { animation: micWave 1.8s ease-out infinite; }
+.is-current .mic__waves .wave--2, .is-current .mic__waves .wave--4 { animation-delay: .45s; }
+@keyframes micWave { 0% { opacity: 0; } 25% { opacity: .95; } 100% { opacity: 0; } }
+.is-current .mic__led { animation: micLed 1.2s ease-in-out infinite alternate; }
+@keyframes micLed { from { opacity: .35; } to { opacity: 1; } }
+.note { position: absolute; }
+.note svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 8px currentColor); }
+.note--a { left: 440px; top: 40px; width: 64px; }
+.note--a svg { rotate: 12deg; }
+.note--b { left: -10px; top: 330px; width: 42px; }
+.note--b svg { rotate: -16deg; }
+.note--c { left: 470px; top: 330px; width: 36px; }
+.titleblock--right .titleblock__main { display: flex; flex-direction: column; align-items: flex-end; }
+@media (prefers-reduced-motion: reduce) { .is-current .mic__waves .wave, .is-current .mic__led { animation: none; opacity: .8; } }
+
+/* objeto decorativo con enlace (p. ej. la máquina de SM-DOS) */
+.decor .is-link { pointer-events: auto; cursor: pointer; }
+.decor .is-link:hover { filter: brightness(1.12) drop-shadow(0 0 18px var(--c2)); }
+
+/* bolas de los joysticks (recortadas de arcade.png) por encima de la pantalla animada */
+.arcade__joy { position: absolute; left: 0; top: 0; width: 100%; height: auto; pointer-events: none; }
+.crt { box-shadow: inset 0 0 10px rgba(0, 0, 0, .8); }
+.crt__glow {
+  position: absolute; left: 23.6%; top: 27.6%; width: 54%; height: 30.6%;
+  border-radius: 6% / 8%;
+  box-shadow: 0 0 24px rgba(0, 240, 255, .55);
+}

@@ -8,6 +8,8 @@
      'cover'  → portada
      'title'  → portada de categoría (PREMIO ...), con objeto decorativo
      'awards' → diapositiva con premiados
+     'names'  → lista de nombres que avanzan desde el fondo al ritmo
+                de las líneas del suelo (names: [...], gap: líneas entre nombres)
 
    Propiedades comunes:
      id          identificador único (se usa para guardar el estado)
@@ -22,8 +24,10 @@
    Diapositivas 'title':
      kicker   texto manuscrito superior (p.ej. 'Premio')
      title    título cromado
-     decor    'boombox' | 'car' | 'arcade' | null
+     decor    'boombox' | 'car' | 'arcade' | 'mic' | null
+     title    texto o lista de líneas: ['SI SE LA SABE', 'CANTE']
      layout   'right' (título a la derecha, objeto a la izquierda) | 'center'
+     link     (opcional) URL que se abre en una pestaña nueva al hacer clic en el objeto
 
    Diapositivas 'awards':
      layout   'row' (hasta 4 en fila) | 'grid' (3 x 2) | 'hero' (1 persona)
@@ -225,7 +229,18 @@ SM.DATA = {
       ]
     },
 
-    /* 13 ─ PREMIO RECONOCIMIENTO */
+    /* 13 ─ RECONOCIMIENTO: solo el auto (sin texto) */
+    {
+      id: 'reconocimiento-auto',
+      type: 'title',
+      decor: 'car',
+      layout: 'center',
+      theme: 'sunset',
+      transition: 'neon',
+      background: { sun: { x: 960, y: 700, r: 340, opacity: 0.95 }, grid: { alpha: 1 }, palms: 1, city: 1 }
+    },
+
+    /* 14 ─ PREMIO RECONOCIMIENTO (auto + texto) */
     {
       id: 'premio-reconocimiento',
       type: 'title',
@@ -238,7 +253,7 @@ SM.DATA = {
       background: { sun: { x: 960, y: 700, r: 340, opacity: 0.95 }, grid: { alpha: 1 }, palms: 1, city: 1 }
     },
 
-    /* 14 ─ COMPROMISO */
+    /* 15 ─ COMPROMISO */
     {
       id: 'compromiso',
       type: 'awards',
@@ -255,7 +270,7 @@ SM.DATA = {
       ]
     },
 
-    /* 15 ─ UNIDAD */
+    /* 16 ─ UNIDAD */
     {
       id: 'unidad',
       type: 'awards',
@@ -272,7 +287,7 @@ SM.DATA = {
       ]
     },
 
-    /* 16 ─ VALENTÍA */
+    /* 17 ─ VALENTÍA */
     {
       id: 'valentia',
       type: 'awards',
@@ -289,20 +304,32 @@ SM.DATA = {
       ]
     },
 
-    /* 17 ─ PREMIO SM_DOS */
+    /* 18 ─ PREMIO SM-DOS */
     {
       id: 'premio-sm-dos',
       type: 'title',
-      kicker: 'Premio',
-      title: 'SM_DOS',
+      kicker: 'Ganadores',
+      title: 'SM-DOS',
       decor: 'arcade',
+      link: 'https://smdos.smconecta.cl/',   // clic en la máquina → pestaña nueva
       layout: 'right',
       theme: 'arcade',
       transition: 'neon',
       background: { sun: { x: 1230, y: 700, r: 310, opacity: 0.9 }, grid: { alpha: 1 }, palms: 1, city: 1 }
     },
 
-    /* 18 ─ PREMIO PLAN LÁZARO */
+    /* 19 ─ PLAN LÁZARO: solo escenario (sin texto) */
+    {
+      id: 'plan-lazaro-intro',
+      type: 'title',
+      decor: null,
+      layout: 'center',
+      theme: 'lazaro',
+      transition: 'neon',
+      background: { sun: { x: 960, y: 700, r: 340, opacity: 0.95 }, grid: { alpha: 1 }, palms: 1, city: 1 }
+    },
+
+    /* 20 ─ PREMIO PLAN LÁZARO (con texto) */
     {
       id: 'premio-plan-lazaro',
       type: 'title',
@@ -315,7 +342,24 @@ SM.DATA = {
       background: { sun: { x: 960, y: 700, r: 340, opacity: 0.95 }, grid: { alpha: 1 }, palms: 1, city: 1 }
     },
 
-    /* 19 ─ PLAN LÁZARO: premiada */
+    /* 21 ─ PLAN LÁZARO: participantes (avanzan al ritmo del suelo) */
+    {
+      id: 'plan-lazaro-participantes',
+      type: 'names',
+      title: 'PLAN LÁZARO',
+      subtitle: 'Participantes',
+      gap: 2,   // líneas del suelo entre un nombre y el siguiente
+      theme: 'lazaro',
+      transition: 'neon',
+      background: { sun: { x: 960, y: 740, r: 280, opacity: 0.5 }, grid: { alpha: 1 }, palms: 0.8, city: 0.6 },
+      names: [
+        'Marco Cádiz', 'María José Martínez', 'Leyna Del Pozo', 'Mauricio Vergara',
+        'Gabriela Pinto', 'Juan Carlos Faundez', 'Andrea Pacheco', 'Cristian Ortega',
+        'Rodrigo Díaz', 'Erik Pereda', 'Claudia Capstick', 'Daniela Vargas'
+      ]
+    },
+
+    /* 22 ─ PLAN LÁZARO: premiada */
     {
       id: 'plan-lazaro',
       type: 'awards',
@@ -331,12 +375,35 @@ SM.DATA = {
       ]
     },
 
-    /* 20 ─ CIERRE: la portada al ocaso (sol hundiéndose, cielo más profundo) */
+    /* 23 ─ PANTALLA NEUTRA (solo escenario) */
+    {
+      id: 'neutra-concurso',
+      type: 'title',
+      decor: null,
+      layout: 'center',
+      theme: 'sunset',
+      transition: 'fade',
+      background: { sun: { x: 960, y: 700, r: 340, opacity: 0.95 }, grid: { alpha: 1 }, palms: 1, city: 1 }
+    },
+
+    /* 24 ─ CONCURSO: SI SE LA SABE CANTE (micrófono 80s) */
+    {
+      id: 'concurso-si-se-la-sabe-cante',
+      type: 'title',
+      kicker: 'Concurso',
+      title: ['SI SE LA SABE', 'CANTE'],
+      decor: 'mic',
+      layout: 'right',
+      theme: 'sunset',
+      transition: 'neon',
+      background: { sun: { x: 1230, y: 700, r: 310, opacity: 0.9 }, grid: { alpha: 1 }, palms: 1, city: 1 }
+    },
+
+    /* 25 ─ CIERRE: la portada al ocaso (sol hundiéndose, cielo más profundo) */
     {
       id: 'cierre',
       type: 'cover',
       title: ['CENA FIN', 'DE AÑO'],
-      subtitle: 'Nos vemos en 2027',
       theme: 'ocaso',
       transition: 'fade',
       background: { sun: { x: 960, y: 790, r: 400, opacity: 1 }, grid: { alpha: 0.85 }, palms: 1, city: 1 }
