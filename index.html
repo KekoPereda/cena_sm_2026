@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cena Fin de Año SM 2026</title>
+  <link rel="stylesheet" href="css/typography.css?v=12">
+  <link rel="stylesheet" href="css/styles.css?v=12">
+  <link rel="stylesheet" href="css/animations.css?v=12">
+</head>
+
+<body>
+
+  <!-- ESCENARIO 1920×1080 (se escala proporcionalmente) -->
+  <div id="viewport">
+    <div id="stage">
+      <canvas id="bg"></canvas>        <!-- cielo, sol, skyline, cuadrícula, palmeras -->
+      <canvas id="ambient"></canvas>   <!-- partículas y destellos de fondo -->
+      <div id="slides"></div>          <!-- diapositivas (generadas desde data/slides.js) -->
+      <canvas id="glints"></canvas>    <!-- destellos sobre letras y marcos -->
+      <div id="vignette"></div>
+      <div id="sweep" class="sweep"></div>
+    </div>
+  </div>
+
+  <!-- efectos de pantalla retro (en píxeles reales de pantalla) -->
+  <div id="screenfx" aria-hidden="true">
+    <div class="scanlines"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div id="blackout"></div>
+
+  <!-- degradados compartidos por los marcos SVG -->
+  <svg id="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs id="ring-gradients"></defs>
+  </svg>
+
+  <!-- CONTROLES DEL OPERADOR (se ocultan solos) -->
+  <nav id="controls" aria-label="Controles de presentación">
+    <button data-act="prev" title="Anterior (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button data-act="advance" class="main" title="Revelar / avanzar (Espacio)"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.8H21l-5.5 4 2.1 6.7L12 16.4 6.4 20.5l2.1-6.7L3 9.8h6.8z"/></svg></button>
+    <button data-act="next" title="Revelar / siguiente (→)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span class="counter">– / –</span>
+    <span class="reveal-info"></span>
+    <span class="sep"></span>
+    <button data-act="grid" title="Selector de diapositivas (G)"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+    <button data-act="blackout" title="Pantalla negra (B)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/></svg></button>
+    <button data-act="sound" title="Sonido (M)"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9c1.5 1.5 1.5 4.5 0 6"/></svg></button>
+    <button data-act="settings" title="Configuración (C)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+    <button data-act="fullscreen" title="Pantalla completa (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button data-act="help" title="Atajos (H)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button>
+  </nav>
+
+  <aside id="help" aria-label="Atajos de teclado">
+    <h2>Atajos</h2>
+    <dl>
+      <dt>Espacio · Enter · AvPág</dt><dd>Revelar siguiente premiado / avanzar</dd>
+      <dt>→</dt><dd>Revelar a la persona pendiente o pasar a la siguiente diapositiva</dd>
+      <dt>← · RePág</dt><dd>Diapositiva anterior</dd>
+      <dt>Inicio / Fin</dt><dd>Portada / última</dd>
+      <dt>F</dt><dd>Pantalla completa</dd>
+      <dt>B</dt><dd>Pantalla negra</dd>
+      <dt>R</dt><dd>Repetir animaciones</dd>
+      <dt>Mayús + R</dt><dd>Ocultar premiados de esta diapositiva</dd>
+      <dt>P</dt><dd>Pausar / reanudar</dd>
+      <dt>M</dt><dd>Sonido sí / no</dd>
+      <dt>G</dt><dd>Selector de diapositivas</dd>
+      <dt>C</dt><dd>Configuración</dd>
+      <dt>H</dt><dd>Fijar / ocultar controles</dd>
+    </dl>
+  </aside>
+
+  <div id="selector" role="dialog" aria-label="Selector de diapositivas">
+    <div class="sel-panel">
+      <header><h2>Ir a diapositiva</h2><button class="sel-close" title="Cerrar (Esc)">✕</button></header>
+      <div class="sel-grid"></div>
+      <p class="sel-tip">Flechas para moverse · Enter para ir · 1–9, 0 para saltar · Esc para cerrar</p>
+    </div>
+  </div>
+
+  <aside id="settings" role="dialog" aria-label="Configuración">
+    <header><h2>Configuración</h2><button class="cfg-close" title="Cerrar (Esc)">✕</button></header>
+    <div class="cfg-body"></div>
+    <footer>
+      <button class="cfg-reset">Restablecer ajustes</button>
+      <button class="cfg-restart">Reiniciar presentación</button>
+    </footer>
+  </aside>
+
+  <div id="toast" role="status"></div>
+  <div id="fps" hidden></div>
+
+  <!-- PANTALLA DE CARGA / ESPERA -->
+  <div id="loader">
+    <img src="assets/logos/sm-logo.png" alt="SM" class="loader-logo">
+    <div class="bar"><i></i></div>
+    <p class="status">Cargando…</p>
+    <p class="hint" hidden></p>
+  </div>
+
+  <script src="data/slides.js?v=12"></script>
+  <script src="js/settings.js?v=12"></script>
+  <script src="js/audio.js?v=12"></script>
+  <script src="js/background.js?v=12"></script>
+  <script src="js/particles.js?v=12"></script>
+  <script src="js/transitions.js?v=12"></script>
+  <script src="js/presentation.js?v=12"></script>
+  <script src="js/main.js?v=12"></script>
+</body>
+
+</html>

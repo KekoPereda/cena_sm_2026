@@ -1,0 +1,8 @@
+Carpeta para sonidos opcionales (.mp3 / .wav / .ogg).
+
+Por defecto la presentación sintetiza sus efectos con Web Audio API, así que esta carpeta
+puede quedar vacía. Para usar archivos propios, declárenlos en data/slides.js:
+
+  audioFiles: { reveal: 'assets/audio/revelacion.mp3' }
+
+Claves posibles: neon, whoosh, sparkle, arcade, reveal.

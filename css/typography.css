@@ -1,0 +1,169 @@
+/* =====================================================================
+   TIPOGRAFÍA — fuentes locales (licencia SIL OFL) y estilos de texto
+   Orbitron   → títulos cromados retro-futuristas
+   Mr Dafoe   → manuscrita / brush script estilo Miami Vice
+   Righteous  → nombres de personas (retro y muy legible)
+   Monoton    → números decorativos de fondo
+   Audiowide  → pantalla CRT de la máquina arcade
+   ===================================================================== */
+
+@font-face { font-family: 'Orbitron'; src: url('../assets/fonts/Orbitron-Variable.ttf') format('truetype'); font-weight: 400 900; font-display: block; }
+@font-face { font-family: 'Mr Dafoe'; src: url('../assets/fonts/MrDafoe-Regular.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Righteous'; src: url('../assets/fonts/Righteous-Regular.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Monoton'; src: url('../assets/fonts/Monoton-Regular.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Audiowide'; src: url('../assets/fonts/Audiowide-Regular.ttf') format('truetype'); font-display: block; }
+
+/* ---------- Título cromado ----------
+   Tres capas del mismo texto:
+   ::before → extrusión 3D, borde de neón, resplandor y aberración
+   face     → degradado metálico (cielo / horizonte / reflejo)
+   ::after  → barrido de luz que se repite                          */
+.chrome {
+  --chrome: linear-gradient(180deg,
+      #ffffff 0%, #e9f6ff 18%, #9fd8ff 36%, #3c4fb8 49%,
+      #12123a 50.5%, #6b2a8c 56%, #ff5ca8 70%, #ffd1ec 88%, #ffffff 100%);
+  --extrude: #2a0f5c;
+  position: relative;
+  display: inline-block;
+  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  isolation: isolate;
+  transform: skewX(-9deg);
+  padding: 0 0.08em;
+}
+
+.chrome__face {
+  position: relative;
+  z-index: 1;
+  display: block;
+  background: var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.7);
+}
+
+.chrome::before,
+.chrome::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  pointer-events: none;
+}
+
+.chrome::before {
+  z-index: 0;
+  color: #12082e;
+  -webkit-text-stroke: calc(4px + 5px * var(--neon, 1)) var(--edge, #FF5CA8);
+  text-shadow:
+    0 2px 0 #3a1878, 0 4px 0 #321568, 0 6px 0 #2a1158, 0 8px 0 #220d48,
+    0 10px 0 #1a0a38, 0 12px 0 #120628,
+    calc(-4px * var(--aberr, 1)) 0 0 rgba(255, 30, 90, 0.45),
+    calc(4px * var(--aberr, 1)) 0 0 rgba(0, 240, 255, 0.45),
+    0 0 calc(22px * var(--neon, 1)) var(--edge, #FF5CA8),
+    0 0 calc(60px * var(--neon, 1)) var(--edge, #FF5CA8),
+    0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.chrome::after {
+  z-index: 2;
+  background: linear-gradient(100deg, transparent 0 40%, rgba(255, 255, 255, 0.0) 44%,
+      rgba(255, 255, 255, 0.95) 49.5%, rgba(210, 250, 255, 0.95) 50.5%,
+      rgba(255, 255, 255, 0) 56%, transparent 60% 100%);
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* variante dorada (30 años) */
+.chrome--gold {
+  --chrome: linear-gradient(180deg,
+      #fffdf2 0%, #fff0b8 20%, #ffd36b 38%, #b0670f 49%,
+      #4a2208 50.5%, #9a5a12 56%, #ffcf5c 72%, #fff3c4 90%, #ffffff 100%);
+  --edge: #FFB86B;
+}
+.chrome--gold::before {
+  color: #2a1406;
+  text-shadow:
+    0 3px 0 #7a4210, 0 6px 0 #6a380c, 0 9px 0 #5a2e0a, 0 12px 0 #4a2408,
+    0 15px 0 #3a1a06, 0 18px 0 #2a1204,
+    0 0 calc(30px * var(--neon, 1)) #FFB86B,
+    0 0 calc(80px * var(--neon, 1)) rgba(255, 207, 92, 0.8),
+    0 24px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* tamaños */
+.chrome--cover { font-size: 188px; }
+.chrome--title { font-size: 168px; }
+.chrome--head { font-size: 104px; }
+.chrome--num { font-size: 400px; letter-spacing: -0.02em; line-height: 0.95; }
+
+/* ---------- Manuscrita de neón ---------- */
+.script {
+  display: inline-block;
+  font-family: 'Mr Dafoe', 'Brush Script MT', cursive;
+  font-weight: 400;
+  color: #ffe3f1;
+  line-height: 1.1;
+  white-space: nowrap;
+  padding: 0.05em 0.25em 0.15em;
+  transform: rotate(-7deg);
+  text-shadow:
+    0 0 2px #fff,
+    0 0 calc(8px * var(--neon, 1)) var(--c1, #FF5CA8),
+    0 0 calc(18px * var(--neon, 1)) var(--c1, #FF5CA8),
+    0 0 calc(42px * var(--neon, 1)) var(--c1, #FF5CA8),
+    0 4px 0 rgba(11, 15, 43, 0.85),
+    0 6px 18px rgba(11, 15, 43, 0.9);
+}
+.script--cover { font-size: 190px; }
+.script--kicker { font-size: 150px; }
+.script--head { font-size: 86px; }
+.script--gold {
+  font-size: 140px;
+  color: #fff6d6;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 calc(10px * var(--neon, 1)) #FFCF5C,
+    0 0 calc(26px * var(--neon, 1)) #FFB86B,
+    0 0 calc(50px * var(--neon, 1)) #FF8736,
+    0 5px 0 rgba(42, 20, 6, 0.85);
+}
+
+/* ---------- Nombres ---------- */
+.awardee__name {
+  font-family: 'Righteous', 'Trebuchet MS', sans-serif;
+  color: #F4F7FF;
+  letter-spacing: 0.03em;
+  line-height: 1.04;
+  text-shadow:
+    0 3px 0 rgba(11, 15, 43, 0.95),
+    0 0 14px rgba(11, 15, 43, 0.95),
+    0 0 30px rgba(11, 15, 43, 0.8),
+    0 0 calc(10px * var(--neon, 1)) color-mix(in srgb, var(--c1) 55%, transparent);
+}
+.awardee__name .n2 { color: #ffffff; }
+
+/* ---------- Números decorativos ---------- */
+.bignum span {
+  font-family: 'Monoton', 'Orbitron', sans-serif;
+  font-size: 980px;
+  line-height: 1;
+  color: var(--c1);
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 30px var(--c1);
+}
+
+/* Rendimiento: el contorno y el brillo de neón (sombras muy pesadas) se
+   pintan una sola vez en su propia capa; así el reflejo, el encendido y la
+   escritura animan sin repintarlos en cada cuadro. Solo en la diapositiva
+   visible, para no gastar memoria en las demás. */
+.slide.is-current .chrome::before,
+.slide.is-current .script { will-change: transform; }

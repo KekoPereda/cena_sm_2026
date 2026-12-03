@@ -1,0 +1,11 @@
+Fuentes incluidas (Google Fonts), todas bajo SIL Open Font License, Version 1.1
+https://openfontlicense.org
+
+- Orbitron      © The Orbitron Project Authors
+- Mr Dafoe      © Sudtipos
+- Righteous     © Astigmatic (Brian J. Bonislawsky)
+- Monoton       © Vernon Adams
+- Audiowide     © Astigmatic (Brian J. Bonislawsky)
+
+Se permite su uso, incrustación y redistribución junto con este proyecto.
+No se permite venderlas por separado.
